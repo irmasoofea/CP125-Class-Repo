@@ -1,31 +1,31 @@
 # Lab 02 Exercise 2: Kedai Order
 
 # Order 1
-item_price1 = 12.50
-quantity1 = 4
-distance_km1 = 8
+def calculate_discount(price, quantity):
+    total = price * quantity
+    return total
+distance_km = 8
 
-subtotal1 = item_price1 * quantity1
+def calculate_after_discount(total):
+    if total >= 200:
+        discount = total * 0.15
+    elif total >= 100:
+        discount = total * 0.10
+    elif total >= 50:
+        discount = total * 0.05
 
-if subtotal1 >= 200:
-    discount1 = subtotal1 * 0.15
-elif subtotal1 >= 100:
-    discount1 = subtotal1 * 0.10
-elif subtotal1 >= 50:
-    discount1 = subtotal1 * 0.05
-else:
-    discount1 = 0
-after_discount1 = subtotal1 - discount1
-
-if after_discount1 >= 80:
-    delivery_fee1 = 0
-elif distance_km1 <= 5:
-    delivery_fee1 = 5
-else:
-    delivery_fee1 = 5 + (distance_km1 - 5) * 1.50
-
-total1 = after_discount1 + delivery_fee1
-print(f"Order 1: RM{total1:.2f}")
+    else:
+        discount = 0
+        return discount
+    
+    if discount >= 80:
+        delivery_fee = 0
+    elif distance_km <= 5:
+        delivery_fee = 5
+    else:
+        delivery_fee = 5 + (distance_km - 5) * 1.50
+        after_discount = discount + delivery_fee
+        return after_discount
 
 # Order 2
 item_price2 = 35.00

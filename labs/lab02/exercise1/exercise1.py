@@ -4,24 +4,20 @@ import math
 
 # Car 1
 plate1 = "WXY 1234"
-entry_hour1 = 8
-entry_minute1 = 50
-exit_hour1 = 9
-exit_minute1 = 2
+def time_to_minutes(hour, minute):
+    minutes_parked = hour * 6 + minute
+    return minutes_parked
 
-entry_in_minutes1 = entry_hour1 * 60 + entry_minute1
-exit_in_minutes1 = exit_hour1 * 60 + exit_minute1
-minutes_parked1 = exit_in_minutes1 - entry_in_minutes1
+def calculate_parking_fee(minutes_parked):
+    if minutes_parked <= 15:
+        fee = 0
+    else:
+        extra_hours = math.ceil((minutes_parked - 60) / 60)
+        fee = 3 + extra_hours * 2
+        if fee > 20:
+            fee = 20
+            return fee 
 
-if minutes_parked1 <= 15:
-    fee1 = 0
-else:
-    extra_hours1 = math.ceil((minutes_parked1 - 60) / 60)
-    fee1 = 3 + extra_hours1 * 2
-    if fee1 > 20:
-        fee1 = 20
-
-print(f"{plate1}: {minutes_parked1} min, RM{fee1:.2f}")
 
 # Car 2
 plate2 = "BKT 88"
